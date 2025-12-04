@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowchart – Proyek Fermentasi Kakao</title>
+
+    <!-- GLOBAL STYLE -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="page-transition">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">KakaoSmart</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pendahuluan.html">Pendahuluan</a></li>
+            <li><a href="flowchart.html" class="active">Flowchart</a></li>
+            <li><a href="dataset.html">Dataset</a></li>
+            <li><a href="analisis.html">Analisis</a></li>
+            <li><a href="power_bi.html">Power BI</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <h1 data-aos="fade-up">Flowchart Proses Fermentasi Kakao</h1>
+
+        <div class="card" data-aos="fade-right">
+            <h2>Deskripsi Alur Proses</h2>
+            <p>
+                Flowchart ini menjelaskan alur lengkap proses fermentasi biji kakao mulai dari tahap pra-fermentasi, 
+                fermentasi inti, hingga pasca-fermentasi. Pada tahap pra-fermentasi dilakukan pemanenan buah matang, 
+                pemecahan buah, dan pengeluaran pulp untuk memperoleh biji kakao segar. Tahap inti fermentasi meliputi 
+                fase anaerob, fase aerob yang disertai pembalikan tumpukan, serta fase enzimatik yang menentukan 
+                pembentukan cita rasa. Tahap akhir yaitu pasca-fermentasi mencakup pengujian kualitas, pengeringan, 
+                serta penyortiran hingga biji siap dipasarkan atau dianalisis lebih lanjut.
+            </p>
+        </div>
+
+        <div class="card" data-aos="zoom-in" style="text-align:center;">
+            <h2>Diagram Flowchart</h2>
+            <img src="gambar/flowchart.jpg" alt="Flowchart Proses Fermentasi Kakao"
+                 style="width:90%; max-width:800px; border-radius:16px; margin-top:12px;
+                 box-shadow:0 6px 18px rgba(0,0,0,0.18);" />
+        </div>
+
+        <div class="card" data-aos="fade-left">
+            <h2>Penjelasan Tahapan</h2>
+            <ul>
+                <li><strong>Pemananenan & Pra-Fermentasi</strong> – Buah kakao matang dipanen, kemudian dibelah untuk mengeluarkan biji. Biji dikumpulkan dan dipersiapkan untuk masuk ke proses fermentasi.</li>
+
+                <li><strong>Fase 1 – Anaerob </strong> – Biji dimasukkan ke dalam kotak fermentasi dan berada dalam kondisi tanpa oksigen. Aktivitas khamir menghasilkan etanol dan mendorong kenaikan suhu.</li>
+
+                <li><strong>Fase 2 – Aerob </strong> – Tumpukan biji dibalik untuk memasukkan oksigen. Bakteri asam asetat mengubah etanol menjadi asam asetat, menaikkan suhu hingga mencapai puncak fermentasi.</li>
+
+                <li><strong>Fase 3 – Enzimatik </strong> – Pemecahan pulp berlanjut disertai perubahan pH yang membentuk warna dan aroma khas kakao.</li>
+
+                <li><strong>Pasca-Fermentasi</strong> – Biji diuji kualitasnya, kemudian dikeringkan hingga kadar air mencapai 6–7%. Setelah itu dilakukan sortasi dan pengepakan sebagai biji kakao kering.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT AOS + PAGE TRANSITION -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: false });
+
+        // Fade-in saat halaman dibuka
+        setTimeout(() => {
+            document.body.classList.add("show");
+        }, 50);
+
+        // Fade-out ketika klik link navbar
+        const links = document.querySelectorAll("a");
+        links.forEach(link => {
+            link.addEventListener("click", function(e) {
+                const href = this.getAttribute("href");
+                if (!href.startsWith("#") && !href.includes(".pdf") && href !== "") {
+                    e.preventDefault();
+                    document.body.classList.remove("show");
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 400);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

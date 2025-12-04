@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataset – Proyek Fermentasi Kakao</title>
+
+    <!-- GLOBAL STYLE -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="page-transition">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">KakaoSmart</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pendahuluan.html">Pendahuluan</a></li>
+            <li><a href="flowchart.html">Flowchart</a></li>
+            <li><a href="dataset.html" class="active">Dataset</a></li>
+            <li><a href="analisis.html">Analisis</a></li>
+            <li><a href="power_bi.html">Power BI</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <h1 data-aos="fade-up">Dataset Fermentasi Kakao</h1>
+        <p style="text-align:center; opacity:.8; margin-bottom:20px;" data-aos="fade-up">
+            Pilih dataset yang ingin dibuka dari daftar berikut:
+        </p>
+
+        <div class="card" data-aos="fade-right" style="text-align:center;">
+            <h2>Dataset 1</h2>
+            <a href="https://docs.google.com/spreadsheets/d/1LJg5kQfuus8BntIqnm8fQ_Ymd9Mnxg1_/edit?gid=1314240318#gid=1314240318" target="_blank"
+               style="display:inline-block; padding:12px 22px; margin-top:10px; background:#583318; color:#fff5a6;
+                      border-radius:12px; text-decoration:none; font-weight:600; transition:.3s;">
+                Buka Dataset 1
+            </a>
+        </div>
+
+        <div class="card" data-aos="zoom-in" style="text-align:center;">
+            <h2>Dataset 2</h2>
+            <a href="https://docs.google.com/spreadsheets/d/1afOmazqKwJuL7ONvOGg0GJ_r6zC9jCeL/edit?gid=22167457#gid=22167457" target="_blank"
+               style="display:inline-block; padding:12px 22px; margin-top:10px; background:#583318; color:#fff5a6;
+                      border-radius:12px; text-decoration:none; font-weight:600; transition:.3s;">
+                Buka Dataset 2
+            </a>
+        </div>
+
+        <div class="card" data-aos="fade-left" style="text-align:center;">
+            <h2>Dataset 3</h2>
+            <a href="https://docs.google.com/spreadsheets/d/1N5bm1WCvbrt3cwgQBBjrgKUziWSt3rUM/edit?gid=1654523846#gid=1654523846" target="_blank"
+               style="display:inline-block; padding:12px 22px; margin-top:10px; background:#583318; color:#fff5a6;
+                      border-radius:12px; text-decoration:none; font-weight:600; transition:.3s;">
+                Buka Dataset 3
+            </a>
+        </div>
+    </div>
+
+    <!-- SCRIPT AOS + PAGE TRANSITION -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: false });
+
+        setTimeout(() => {
+            document.body.classList.add("show");
+        }, 50);
+
+        const links = document.querySelectorAll("a");
+        links.forEach(link => {
+            link.addEventListener("click", function(e) {
+                const href = this.getAttribute("href");
+                if (!href.startsWith("#") && !href.includes(".pdf") && href !== "" && !href.startsWith("https")) {
+                    e.preventDefault();
+                    document.body.classList.remove("show");
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 400);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

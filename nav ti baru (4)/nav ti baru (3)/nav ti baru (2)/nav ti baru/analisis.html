@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis – Proyek Fermentasi Kakao</title>
+
+    <!-- GLOBAL STYLE -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="page-transition">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">KakaoSmart</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pendahuluan.html">Pendahuluan</a></li>
+            <li><a href="flowchart.html">Flowchart</a></li>
+            <li><a href="dataset.html">Dataset</a></li>
+            <li><a href="analisis.html" class="active">Analisis</a></li>
+            <li><a href="power_bi.html">Power BI</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <h1 data-aos="fade-up">Analisis Data Fermentasi Kakao</h1>
+
+        <div class="card" data-aos="fade-right">
+            <h2>Metode Analisis</h2>
+            <p>
+                Analisis dilakukan menggunakan data suhu, oksigen, pH, dan kualitas fermentasi yang terekam melalui sistem monitoring otomatis.
+                Fokus utama mencakup identifikasi pola perubahan suhu, pendeteksian anomali seperti <strong>lonjakan temperatur (temp-spike)</strong>,
+                serta pemisahan antara kondisi fermentasi normal dan kondisi dengan gangguan suhu untuk melihat dampaknya terhadap mutu biji kakao.
+            </p>
+        </div>
+
+        <div class="card" data-aos="fade-left">
+            <h2>Hasil Pengamatan</h2>
+            <ul>
+                <li>
+                    Lonjakan suhu terjadi pada hari ke-61 hingga 65, dipicu oleh kombinasi aktivitas mikroorganisme yang meningkat, distribusi oksigen yang kurang merata,
+                    dan kemungkinan tertundanya proses pembalikan fermentasi sehingga panas terperangkap di bagian tengah tumpukan.
+                </li>
+                <li>
+                    Lonjakan suhu berdampak langsung pada penurunan kualitas fermentasi. KPI kualitas pada hari lonjakan hanya mencapai nilai 1.00,
+                    jauh di bawah target 2.50. Hal ini menunjukkan adanya kerusakan prekursor flavor, stres termal mikroba, dan ketidakseimbangan proses biokimia.
+                </li>
+                <li>
+                    Pada kondisi tanpa lonjakan suhu, suhu fermentasi berada pada kisaran stabil 32–34°C sehingga proses biokonversi berjalan optimal.
+                    Nilai kualitas mencapai 3.03 (+21.39% dari target), menandakan fermentasi berlangsung lebih merata dan menghasilkan flavor lebih baik.
+                </li>
+                <li>
+                    Stabilitas pH dan oksigen pada kondisi tanpa lonjakan juga mendukung pertumbuhan mikroba menguntungkan, sehingga diferensiasi aroma,
+                    warna, dan rasa biji kakao terbentuk secara konsisten.
+                </li>
+            </ul>
+        </div>
+
+        <div class="card" data-aos="zoom-in">
+            <h2>Kesimpulan</h2>
+            <p>
+                Lonjakan suhu terbukti menjadi faktor kritis yang menurunkan kualitas fermentasi kakao karena merusak keseimbangan aktivitas mikroba
+                serta menghambat pembentukan senyawa flavor. Sebaliknya, kondisi fermentasi tanpa lonjakan suhu menghasilkan mutu yang jauh lebih baik,
+                stabil, dan memenuhi target KPI. Oleh karena itu, pengendalian suhu dan aerasi menjadi kunci penting dalam menjaga kualitas fermentasi.
+                Sistem monitoring cerdas membantu mendeteksi anomali lebih cepat sehingga proses dapat dikoreksi sebelum berdampak signifikan.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT AOS + PAGE TRANSITION -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: false });
+
+        // Fade-in saat halaman dibuka
+        setTimeout(() => {
+            document.body.classList.add("show");
+        }, 50);
+
+        // Fade-out ketika klik link navbar
+        const links = document.querySelectorAll("a");
+        links.forEach(link => {
+            link.addEventListener("click", function(e) {
+                const href = this.getAttribute("href");
+                if (!href.startsWith("#") && !href.includes(".pdf") && href !== "") {
+                    e.preventDefault();
+                    document.body.classList.remove("show");
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 400);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

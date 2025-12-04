@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power BI – Proyek Fermentasi Kakao</title>
+
+    <!-- GLOBAL STYLE -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- AOS LIBRARY -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="page-transition">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">KakaoSmart</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pendahuluan.html">Pendahuluan</a></li>
+            <li><a href="flowchart.html">Flowchart</a></li>
+            <li><a href="dataset.html">Dataset</a></li>
+            <li><a href="analisis.html">Analisis</a></li>
+            <li><a href="power_bi.html" class="active">Power BI</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <img src="gambar/dataset.jpg" alt=""
+     style="display:block; margin: 0 auto; max-width:90%; border-radius:14px;"/>
+
+
+        <h1 data-aos="fade-up">Dashboard Power BI – Fermentasi Kakao</h1>
+
+        <div class="card" data-aos="fade-right">
+            <p>
+                Dashboard Power BI berikut menampilkan hasil monitoring fermentasi kakao secara real-time dengan fokus pada
+                <strong>tren perubahan suhu</strong>, pendeteksian <strong>anomali (temp-spike)</strong>, dan perbandingan metode
+                <strong>monitoring manual vs otomatis</strong>.
+                Visualisasi ini berfungsi sebagai dasar pengambilan keputusan untuk meningkatkan kualitas fermentasi biji kakao.
+            </p>
+        </div>
+
+        <!-- EMBED POWER BI -->
+       
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: false });
+
+        // FADE IN
+        setTimeout(() => {
+            document.body.classList.add("show");
+        }, 50);
+
+        // FADE OUT ON NAV CLICK
+        const links = document.querySelectorAll("a");
+        links.forEach(link => {
+            link.addEventListener("click", function(e) {
+                const href = this.getAttribute("href");
+                if (!href.startsWith("#") && !href.includes(".pdf") && href !== "") {
+                    e.preventDefault();
+                    document.body.classList.remove("show");
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 400);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
